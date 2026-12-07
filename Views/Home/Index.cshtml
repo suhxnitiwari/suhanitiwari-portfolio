@@ -2084,6 +2084,8 @@
         const studies = document.querySelector('#marketing-work .mp-projects');
         let chapterNow = '', studyTitle = '';
         const follow = id => {
+            // while a linked section (/#beyond) is still settling into place, keep its address
+            if (window.pinningSection) return;
             chapterNow = id;
             const link = links.find(a => a.dataset.chapter === id);
             if (id === 'marketing-work' && studies?.dataset.study) {

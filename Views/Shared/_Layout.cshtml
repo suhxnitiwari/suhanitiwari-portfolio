@@ -5,6 +5,9 @@
     <meta name="author" content="Suhani Tiwari" />
     <meta name="copyright" content="© 2026 Suhani Tiwari. All rights reserved." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @* remember the section a link opened (e.g. /#beyond) before anything can rewrite the address; while the page
+       settles on it, the chapter tracker leaves the address alone *@
+    <script>window.landingSection = decodeURIComponent(location.hash.slice(1)); window.pinningSection = !!window.landingSection;</script>
     @* the home page sets FullTitle for search results; every other page reads "Page - Suhani Tiwari".
        A shared marketing study (/marketing/glossier) is the home page, but its title and link preview are that study's *@
     @{ var study = ViewData["Study"] as MarketingStudy; }
@@ -884,22 +887,31 @@
         // Jumping to a section (from the menu, e.g. /home/pursue#coursework): images and live previews above it can
         // finish loading after the jump and push it down. Keep the section pinned at the top while the page settles,
         // and stop the moment the visitor scrolls on their own.
+        // The section comes from the address as it was when the page opened: the chapter tracker rewrites the address
+        // as sections scroll past, and a late-loading image could otherwise leave it naming the section above.
         (() => {
-            const pin = () => {
-                const id = decodeURIComponent(location.hash.slice(1));
+            let userMoved = false, done = null;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => { userMoved = true; done?.(); }, { passive: true }));
+            const pin = id => {
+                done?.();
                 const target = id && document.getElementById(id);
-                if (!target) return;
-                let stop = false;
-                const quit = () => { stop = true; };
-                ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, quit, { once: true, passive: true }));
-                const align = () => { if (!stop) target.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+                if (!target || userMoved) { window.pinningSection = false; return; }
+                window.pinningSection = true;
+                const align = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
                 const ro = new ResizeObserver(align);
                 ro.observe(document.body);
+                const timer = setTimeout(() => done?.(), 4000);
+                done = () => { ro.disconnect(); clearTimeout(timer); window.pinningSection = false; done = null; };
                 align();
-                setTimeout(() => { ro.disconnect(); quit(); }, 4000);
             };
-            addEventListener('load', pin);
-            addEventListener('hashchange', pin);
+            const first = window.landingSection;
+            if (first) {
+                if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => pin(first)); else pin(first);
+                // pictures that finish after the first pin can still push the section down, so settle once more on load
+                addEventListener('load', () => pin(first));
+            }
+            // a menu click is a fresh jump, even though its own mousedown counted as moving
+            addEventListener('hashchange', () => { userMoved = false; pin(decodeURIComponent(location.hash.slice(1))); });
         })();
     </script>
     <script>
