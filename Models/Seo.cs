@@ -60,6 +60,11 @@ public static class Seo
                 ["@type"] = "Person",
                 ["@id"] = me.id,
                 ["name"] = "Suhani Tiwari",
+                // the other ways people search for me
+                ["alternateName"] = new[] { "Suhani Mitra Tiwari", "Tiwari Suhani" },
+                ["givenName"] = "Suhani",
+                ["additionalName"] = "Mitra",
+                ["familyName"] = "Tiwari",
                 ["url"] = $"{Site}/",
                 ["image"] = $"{Site}/images/headshot.jpg",
                 ["jobTitle"] = "Management Information Systems student",
