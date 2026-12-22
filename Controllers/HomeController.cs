@@ -15,7 +15,7 @@ public class HomeController : Controller
     // on the old address carries over (/home/study#marketing opens the Marketing Minor tab on the home page).
     // A server redirect can't see the #part, so this tiny page does the hop in the browser.
     private ContentResult ToHome(string section) => Content(
-        $"<!doctype html><meta charset=\"utf-8\"><title>Suhani Tiwari</title>" +
+        $"<!doctype html><meta charset=\"utf-8\"><title>Suhani Tiwari</title><link rel=\"canonical\" href=\"https://suhanitiwari.com/\">" +
         $"<script>location.replace('/' + (location.hash.replace('#mk-title-', '#mk-proj-').replace(/^#marketing$/, '#marketing-work') || '#{section}'))</script>" +
         $"<a href=\"/#{section}\">Continue to suhanitiwari.com</a>", "text/html");
 

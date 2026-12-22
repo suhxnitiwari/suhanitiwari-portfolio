@@ -10,26 +10,44 @@
     <script>window.landingSection = decodeURIComponent(location.hash.slice(1)); window.pinningSection = !!window.landingSection;</script>
     @* the home page sets FullTitle for search results; every other page reads "Page - Suhani Tiwari".
        A shared marketing study (/marketing/glossier) is the home page, but its title and link preview are that study's *@
-    @{ var study = ViewData["Study"] as MarketingStudy; }
-    <title>@(study is not null ? $"{study.Title} - Suhani Tiwari" : ViewData["FullTitle"] as string ?? $"{ViewData["Title"]} - Suhani Tiwari")</title>
-    <link rel="canonical" href="https://suhanitiwari.com@(Context.Request.Path == "/" ? "/" : Context.Request.Path.Value)" />
-    @* Link previews (LinkedIn, iMessage, Slack, X): the card image and text shown when someone shares the site *@
-    <meta name="description" content="@(study?.Line ?? "MIS and Psychology student at UT Austin building products, data stories and brand strategies at the intersection of technology and human behavior.")" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Suhani Tiwari" />
-    <meta property="og:title" content="@(study is not null ? $"{study.Title} | Suhani Tiwari" : "Suhani Tiwari | Product, Technology & Brand Strategy")" />
-    <meta property="og:description" content="@(study?.Line ?? "My corner of the internet, built from scratch: MIS projects, product and marketing strategy, my résumé, and Sitara, my AI guide.")" />
-    <meta property="og:url" content="https://suhanitiwari.com@(Context.Request.Path)" />
-    <meta property="og:image" content="https://suhanitiwari.com@(study?.Image ?? "/images/social-card-8.jpg")" />
-    @if (study is null)
-    {
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+    @{
+        var study = ViewData["Study"] as MarketingStudy;
+        var seoPath = Seo.PathOf(Context.Request);
+        var seo = Seo.For(seoPath, study);
+        // each page's words for Google and link previews live in Models/Seo.cs; the home page's are here
+        var description = seo?.Description ?? "MIS and Psychology student at UT Austin building products, data stories and brand strategies at the intersection of technology and human behavior.";
+        var shareTitle = seo is not null ? $"{study?.Title ?? seo.Title} | Suhani Tiwari" : "Suhani Tiwari | Product, Technology & Brand Strategy";
+        var shareLine = seo?.Description ?? "My corner of the internet, built from scratch: MIS projects, product and marketing strategy, my résumé, and Sitara, my AI guide.";
+        var shareImage = Seo.Site + (seo?.Image ?? "/images/social-card-8.jpg");
+        var shareAlt = seo?.ImageAlt ?? "The front page of suhanitiwari.com: Suhani Tiwari in a sunlit café, studying Management Information Systems at McCombs, UT Austin";
     }
-    <meta property="og:image:alt" content="@(study is not null ? $"The cover of {study.Title}, a marketing study by Suhani Tiwari" : "The front page of suhanitiwari.com: Suhani Tiwari in a sunlit café, studying Management Information Systems at McCombs, UT Austin")" />
+    <title>@(seo is not null ? $"{seo.Title} - Suhani Tiwari" : ViewData["FullTitle"] as string ?? $"{ViewData["Title"]} - Suhani Tiwari")</title>
+    @if (ViewData["NoIndex"] as bool? == true)
+    {
+        <meta name="robots" content="noindex, nofollow" />
+    }
+    else
+    {
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href="@(Seo.Site + seoPath)" />
+    }
+    @* Link previews (LinkedIn, iMessage, Slack, X): the card image and text shown when someone shares the site *@
+    <meta name="description" content="@description" />
+    <meta property="og:type" content="@(seo?.Section is not null || seoPath.StartsWith("/work/") ? "article" : "website")" />
+    <meta property="og:site_name" content="Suhani Tiwari" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="@shareTitle" />
+    <meta property="og:description" content="@shareLine" />
+    <meta property="og:url" content="@(Seo.Site + seoPath)" />
+    <meta property="og:image" content="@shareImage" />
+    <meta property="og:image:width" content="@(seo?.Width ?? 1200)" />
+    <meta property="og:image:height" content="@(seo?.Height ?? 630)" />
+    <meta property="og:image:alt" content="@shareAlt" />
     <meta name="twitter:card" content="summary_large_image" />
-    @Html.Raw("<script type=\"application/ld+json\">"){"@@context":"https://schema.org","@@type":"Person","name":"Suhani Tiwari","url":"https://suhanitiwari.com/","image":"https://suhanitiwari.com/images/social-card-8.jpg","jobTitle":"Management Information Systems student","alumniOf":{"@@type":"CollegeOrUniversity","name":"The University of Texas at Austin"},"sameAs":["https://www.linkedin.com/in/suhxnitiwari/","https://github.com/suhxnitiwari"]}</script>
-    <meta name="twitter:image" content="https://suhanitiwari.com@(study?.Image ?? "/images/social-card-8.jpg")" />
+    <meta name="twitter:image" content="@shareImage" />
+    <meta name="twitter:image:alt" content="@shareAlt" />
+    @Html.Raw("<script type=\"application/ld+json\">" + Seo.JsonLd(seoPath, seo) + "</script>")
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     @* Bootswatch "Pulse" theme (Bootstrap 5.3.3), saved locally in wwwroot/css; site.css keeps my own colors on top *@
     <link rel="stylesheet" href="~/css/bootswatch.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />

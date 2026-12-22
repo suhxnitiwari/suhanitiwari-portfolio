@@ -1308,7 +1308,8 @@
              alt="Suhani sitting at a café table among flowers and an olive tree" fetchpriority="high" decoding="async">
         <div class="cover-scrim" aria-hidden="true"></div>
     </div>
-    <h1 class="visually-hidden">Suhani Tiwari</h1>
+    @* a shared study's address (/marketing/glossier) is headed by that study's name *@
+    <h1 class="visually-hidden">@(ViewData["Study"] is MarketingStudy shown ? $"{shown.SearchTitle}, a marketing study by Suhani Tiwari" : "Suhani Tiwari")</h1>
     <span class="cover-name left" aria-hidden="true">@for (var i = 0; i < "Suhani".Length; i++) {<span class="ch" style="--i: @i">@("Suhani"[i])</span>}</span>
     <span class="cover-name right" aria-hidden="true">@for (var i = 0; i < "Tiwari".Length; i++) {<span class="ch@(i == 2 ? " kern" : "")" style="--i: @i">@("Tiwari"[i])</span>}</span>
     <div class="cover-intro">
@@ -2082,6 +2083,8 @@
         // (This page is also served at /marketing/{study}, so the plain address is always "/".)
         const baseTitle = @Html.Raw(Json.Serialize(ViewData["FullTitle"] as string ?? "Suhani Tiwari"));
         const studies = document.querySelector('#marketing-work .mp-projects');
+        // each study's tab title, the same one Google reads (Models/MarketingStudies.cs)
+        const searchTitles = @Html.Raw(Json.Serialize(MarketingStudies.All.ToDictionary(s => s.Slug, s => s.SearchTitle)));
         let chapterNow = '', studyTitle = '';
         const follow = id => {
             // while a linked section (/#beyond) is still settling into place, keep its address
@@ -2113,7 +2116,7 @@
         // switching studies while reading Marketing moves the address bar to the new study
         // (measured right then, so it never waits on the scroll tracker)
         addEventListener('study:change', e => {
-            studyTitle = e.detail.title;
+            studyTitle = searchTitles[e.detail.study] || e.detail.title;
             const r = document.getElementById('marketing-work')?.getBoundingClientRect();
             if (chapterNow === 'marketing-work' || (r && r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.45)) follow('marketing-work');
         });
