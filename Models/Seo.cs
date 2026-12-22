@@ -12,6 +12,9 @@ public static class Seo
 {
     public const string Site = "https://suhanitiwari.com";
 
+    // who I am, in my own words: the homepage's Google description and the profile data
+    public const string About = "Suhani Tiwari is an MIS and Psychology student at the University of Texas at Austin’s McCombs School of Business. She’s a creative young professional interested in the intersection of marketing, product, and technology.";
+
     private const string Card = "/images/social-card-8.jpg";
     private const string CardAlt = "The front page of suhanitiwari.com: Suhani Tiwari in a sunlit café, studying Management Information Systems at McCombs, UT Austin";
 
@@ -68,7 +71,7 @@ public static class Seo
                 ["url"] = $"{Site}/",
                 ["image"] = $"{Site}/images/headshot.jpg",
                 ["jobTitle"] = "Management Information Systems student",
-                ["description"] = "MIS and Psychology student at UT Austin",
+                ["description"] = About,
                 ["affiliation"] = new Dictionary<string, object>
                 {
                     ["@type"] = "CollegeOrUniversity",

@@ -15,7 +15,7 @@
         var seoPath = Seo.PathOf(Context.Request);
         var seo = Seo.For(seoPath, study);
         // each page's words for Google and link previews live in Models/Seo.cs; the home page's are here
-        var description = seo?.Description ?? "MIS and Psychology student at UT Austin building products, data stories and brand strategies at the intersection of technology and human behavior.";
+        var description = seo?.Description ?? Seo.About;
         var shareTitle = seo is not null ? $"{study?.Title ?? seo.Title} | Suhani Tiwari" : "Suhani Tiwari | Product, Technology & Brand Strategy";
         var shareLine = seo?.Description ?? "My corner of the internet, built from scratch: MIS projects, product and marketing strategy, my résumé, and Sitara, my AI guide.";
         var shareImage = Seo.Site + (seo?.Image ?? "/images/social-card-8.jpg");
