@@ -747,7 +747,7 @@
 {
     var trip = trips[t];
     @* Trip card: the spots I went to *@
-    <dialog class="recipe-card trip-card" id="trip-@t" aria-labelledby="trip-title-@t">
+    <dialog class="recipe-card trip-card" id="trip-@t" data-link="/trips/@trip.City.ToLowerInvariant().Replace(' ', '-')" data-title="@trip.City Edit" aria-labelledby="trip-title-@t">
         <button type="button" class="recipe-close" aria-label="Close @trip.City">×</button>
         @if (!string.IsNullOrEmpty(trip.Photo))
         {

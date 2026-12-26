@@ -42,13 +42,25 @@
 })();
 
 // ===== Make > Traveling: clicking a trip opens its card of spots =====
+// While a card is open the address bar shows its own link (/trips/new-york); opening that link opens the card.
 document.querySelectorAll('.trip-open').forEach(button => {
     const dialog = document.getElementById(button.dataset.trip);
     if (!dialog) return;
+    const link = dialog.dataset.link;
+    const open = () => {
+        dialog.showModal();
+        history.replaceState(history.state, '', link);
+        document.title = `${dialog.dataset.title} - Suhani Tiwari`;
+    };
     button.addEventListener('click', () => {
         if (button.closest('.shelf-rail').dataset.dragged) return;
-        dialog.showModal();
+        open();
     });
+    dialog.addEventListener('close', () => {
+        history.replaceState(history.state, '', '/#traveling');
+        document.title = 'Passions - Suhani Tiwari';
+    });
+    if (location.pathname === link) open();
     dialog.querySelector('.recipe-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 });

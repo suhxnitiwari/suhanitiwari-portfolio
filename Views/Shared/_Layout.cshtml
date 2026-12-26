@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     @* remember the section a link opened (e.g. /#beyond) before anything can rewrite the address; while the page
        settles on it, the chapter tracker leaves the address alone *@
-    <script>window.landingSection = decodeURIComponent(location.hash.slice(1)); window.pinningSection = !!window.landingSection;</script>
+    <script>window.landingSection = decodeURIComponent(location.hash.slice(1)) || (location.pathname.startsWith('/trips/') ? 'traveling' : ''); window.pinningSection = !!window.landingSection;</script>
     @* the home page sets FullTitle for search results; every other page reads "Page - Suhani Tiwari".
        A shared marketing study (/marketing/glossier) is the home page, but its title and link preview are that study's *@
     @{

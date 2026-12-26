@@ -2089,6 +2089,8 @@
         const follow = id => {
             // while a linked section (/#beyond) is still settling into place, keep its address
             if (window.pinningSection) return;
+            // an open trip list keeps its own link (/trips/new-york) until it's closed (wwwroot/js/shelves.js)
+            if (document.querySelector('.trip-card[open]')) return;
             chapterNow = id;
             const link = links.find(a => a.dataset.chapter === id);
             if (id === 'marketing-work' && studies?.dataset.study) {

@@ -37,8 +37,20 @@ public static class Seo
             "/videos/projects/dollhouse.jpg", 960, 540, "The Suhani House: a 3D house you can walk through", "Design", "/design", "2026-11-17"),
         ["/work/starbucks"] = new("Starbucks App Growth: a product management case study",
             "Where the Starbucks app’s growth is hiding: an opportunity solution tree, KANO, RICE and the one metric I’d manage to, Weekly Active Ritual Orders per User.",
-            "/videos/projects/starbucks-cover.jpg", 1280, 720, "The cover of Suhani Tiwari’s Starbucks product strategy project")
+            "/videos/projects/starbucks-cover.jpg", 1280, 720, "The cover of Suhani Tiwari’s Starbucks product strategy project"),
+        // the Itineraries lists; each address is /trips/ and the city's name (Views/Home/Make.cshtml)
+        ["/trips/chicago"] = new("Chicago Edit",
+            "Spots I’ve been to in Chicago: Venteux, the Art Institute, SIFR, Aba, 3 Arts Club Cafe and Somerset.",
+            "/images/travel/share-chicago.jpg", 1200, 630, "The Chicago skyline at sunset"),
+        ["/trips/new-york"] = new("New York Edit",
+            "Spots I’ve been to in New York: Venchi, Shuka, Ayah, The Met, Musaafer, Ladurée SoHo and more.",
+            "/images/travel/share-new-york.jpg", 1200, 630, "The New York skyline at sunset"),
+        ["/trips/miami"] = new("Miami Edit",
+            "Spots I’ve been to in Miami: W South Beach, Cafe Americano, the Fisher Island boat tour and more.",
+            "/images/travel/share-miami.jpg", 1200, 630, "The Miami Beach coastline at sunset")
     };
+
+    public static bool HasPage(string path) => Pages.ContainsKey(path);
 
     // one address per page, however someone typed it: /Marketing/ and /marketing are the same page
     public static string PathOf(HttpRequest request)

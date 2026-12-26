@@ -40,6 +40,17 @@ public class HomeController : Controller
         return View("Index");
     }
 
+    // one trip, shareable: suhanitiwari.com/trips/new-york is the home page with that city's list open,
+    // and its link preview shows the city (titles and pictures are in Models/Seo.cs)
+    [Route("trips/{city}")]
+    public IActionResult Trip(string city)
+    {
+        var slug = city.ToLowerInvariant();
+        if (!Seo.HasPage($"/trips/{slug}")) return Redirect("/#traveling");
+        if (slug != city) return RedirectPermanent($"/trips/{slug}");
+        return View("Index");
+    }
+
     public IActionResult Education() => ToHome("education");
 
     public IActionResult Coursework() => ToHome("coursework");
