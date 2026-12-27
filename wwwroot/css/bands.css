@@ -33,15 +33,17 @@
 :is(#selected-work, #projects) :is(.best-line, .best-skill),
 #education :is(.edu-degrees span, .honor-meta i, .class-card-label, .class-card-close),
 #coursework :is(.mp-hero-line, .loop-line, .loop-stack, .loop-from, .story-sub),
-#playground :is(.shelf-caption, .shelf-caption strong, .shelf-item-meta) {
+#playground :is(.shelf-caption, .shelf-caption strong, .shelf-item-meta, .bake-shop-line) {
     color: var(--band-soft) !important;
 }
+
+#playground .bake-shop { color: var(--band-ink) !important; }
 
 /* ===== plum accents become rose ===== */
 :is(#selected-work, #projects) :is(.selected-all, .selected-all span, .best-arrow, .best-kicker),
 #education :is(.edu-school, .edu-when, .honors-label, .honor-meta b),
 #coursework :is(.cw-ov-sub, .cx-pill, .loop-hub, .loop-panel-k, .mis-more-btn, .mp-eyebrow, .mis-question, .mp-hero strong),
-#playground :is(.make-q, .bake-group-label) {
+#playground :is(.make-q, .bake-group-label, .bake-shop-k, .bake-shop-go) {
     color: var(--band-rose) !important;
 }
 

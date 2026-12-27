@@ -1501,6 +1501,89 @@
     }
 }
 
+/* Make > Baking: one quiet line under the photos that opens the bakery's own site */
+.bake-shop {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-top: 26px;
+    color: #1E100A;
+    text-decoration: none;
+}
+
+.bake-shop-k {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #7E3F4A;
+}
+
+.bake-shop-name {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.2;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s ease;
+}
+
+.bake-shop-line {
+    font-size: 1rem;
+    color: #3F4A34;
+}
+
+.bake-shop-go {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #7E3F4A;
+}
+
+.bake-shop-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.35s ease;
+}
+
+.bake-shop:is(:hover, :focus-visible) .bake-shop-name {
+    background-size: 100% 1px;
+}
+
+.bake-shop:is(:hover, :focus-visible) .bake-shop-arrow {
+    transform: translateX(6px);
+}
+
+.bake-shop:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+    .bake-shop {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 16px;
+    }
+
+    .bake-shop-k,
+    .bake-shop-line {
+        grid-column: 1 / -1;
+    }
+
+    .bake-shop-line {
+        grid-row: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bake-shop-name,
+    .bake-shop-arrow {
+        transition: none;
+    }
+}
+
 /* ===== Make: ONE type scale and ONE set of edges, locked =====
    page title (h1)       site title size, Georgia
    section title (h2)    site subtitle size, Georgia
